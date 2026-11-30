@@ -15,6 +15,15 @@ __pycache__/
 # --- Benchmark: generated results (recreate with benchmark.batch) ---
 Spine_Projects/06_thesis/benchmark_scenario/results*/
 
+# --- Ideas for model extension ---
+Spine_Projects/06_thesis/model_extension/ideas*
+
+# --- benchmark_scenario: generated outputs (can be recreated by running the scripts) ---
+# old / archived benchmark runs
+Spine_Projects/06_thesis/benchmark_scenario/archive/
+# zipped result folders
+*.zip
+
 # --- OS junk ---
 Thumbs.db
 desktop.ini
