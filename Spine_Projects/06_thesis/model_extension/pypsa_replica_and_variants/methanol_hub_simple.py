@@ -2,6 +2,9 @@
 # One full year, plain LP, annualised investment costs.
 # Needs base_10op_timeseries.csv in the folder you run it from.
 
+import sys
+from pathlib import Path
+
 import pandas as pd
 import pypsa
 
@@ -81,8 +84,8 @@ methanol_demand = 20.1928    # MW, every hour
 # ---------------------------------------------------------------
 # Time series: solar availability (0-1) and spot price (EUR/MWh)
 # ---------------------------------------------------------------
-ts = pd.read_csv("C:/Users/kar.eco/Documents/GitHub/Nord_H2ub/Spine_Projects/06_thesis/model_extension/base_10op_timeseries.csv", index_col="snapshot", parse_dates=True)
-
+ts = pd.read_csv(Path(__file__).with_name("base_10op_timeseries.csv"),
+                 index_col="snapshot", parse_dates=True)
 # ---------------------------------------------------------------
 # Network
 # ---------------------------------------------------------------

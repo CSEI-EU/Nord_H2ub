@@ -224,13 +224,17 @@ n.add("Link", "steam_plant", bus0="power", bus1="steam", bus2="water",
 # H2 storage with SpineOpt's loss formula: the store sits behind two links that scale
 # the flows by 1/(1+loss) and (1+loss), and loses loss/(1+loss) per hour
 annuity_part["h2_st"] = annuity(H2ST_CAPEX, H2ST_LIFETIME) * share
-fom_part["h2_st"] = 0.0
-n.add("Link", "h2_st_loss_in", bus0="h2_st", bus1="h2_st_store",
-      efficiency=1 / (1 + H2ST_LOSS), p_nom=BIG)
-n.add("Link", "h2_st_loss_out", bus0="h2_st_store", bus1="h2_st",
-      efficiency=1 + H2ST_LOSS, p_nom=BIG)
-n.add("Store", "h2_st", bus="h2_st_store", e_nom_extendable=True, e_nom_max=H2ST_MAX,
-      standing_loss=H2ST_LOSS / (1 + H2ST_LOSS), capital_cost=annuity_part["h2_st"])
+# fom_part["h2_st"] = 0.0
+# n.add("Link", "h2_st_loss_in", bus0="h2_st", bus1="h2_st_store",
+#       efficiency=1 / (1 + H2ST_LOSS), p_nom=BIG)
+# n.add("Link", "h2_st_loss_out", bus0="h2_st_store", bus1="h2_st",
+#       efficiency=1 + H2ST_LOSS, p_nom=BIG)
+# n.add("Store", "h2_st", bus="h2_st_store", e_nom_extendable=True, e_nom_max=H2ST_MAX,
+#       standing_loss=H2ST_LOSS / (1 + H2ST_LOSS), capital_cost=annuity_part["h2_st"])
+
+# normal pyPSA storage losses applied here (instead of weird spineOpt calculations)
+n.add("Store", "h2_st", bus="h2_st", e_nom_extendable=True, e_nom_max=H2ST_MAX,
+      standing_loss=H2ST_LOSS, capital_cost=annuity_part["h2_st"])
 
 annuity_part["ch3oh_st"] = annuity(MEOHST_CAPEX, MEOHST_LIFETIME) * share
 fom_part["ch3oh_st"] = 0.0
